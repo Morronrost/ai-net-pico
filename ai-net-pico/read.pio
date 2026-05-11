@@ -1,0 +1,21 @@
+; Read from AINET bus
+
+.program read
+
+.wrap_target
+    set x, 8
+    wait 0 pin 0
+    wait 1 pin 0
+    nop [1]
+high:
+    nop [5]
+    jmp pin decrement
+done:
+    mov isr, x
+    push
+    jmp 0
+
+decrement:
+    jmp x-- high
+
+.wrap
